@@ -263,7 +263,7 @@ filterwarnings = [
 # Floors track the current resolved versions; `>=` keeps you on the latest
 # release, and `uv sync --group analysis --upgrade` re-resolves to newest.
 analysis = [
-    "dash>=4.4.1",
+    "dash>=4.5.1",
     "dash-bootstrap-components>=2.0.4",
     # Added to floor the copy streamlit pulled in; streamlit dropped it in 1.61.0
     # and now runs the git CLI, so nothing here requires it any more. The floor
