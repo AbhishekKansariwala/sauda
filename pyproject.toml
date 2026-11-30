@@ -271,7 +271,7 @@ analysis = [
     # Nothing in the main dependency list uses it, so this never reaches a
     # production install.
     "gitpython>=3.2.1",
-    "ipywidgets>=8.1.8",
+    "ipywidgets>=8.1.9",
     "matplotlib>=3.11.1",
     "scipy>=1.18.0",
     "seaborn>=0.13.2",
