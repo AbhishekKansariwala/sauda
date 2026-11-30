@@ -1,0 +1,13 @@
+# Sauda Version Management
+# This file is the single source of truth for version information
+
+VERSION = "2.0.3.9"
+
+
+def get_version() -> str:
+    """Return the current Sauda version.
+
+    Returns:
+        str: The current version string (e.g. '2.0.0.2')
+    """
+    return VERSION

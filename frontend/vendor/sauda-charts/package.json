@@ -1,0 +1,107 @@
+{
+  "name": "sauda-charts",
+  "version": "2.7.5",
+  "description": "From-scratch, dependency-free canvas charting engine for Sauda: professional-grade interactive rendering, advanced on-chart trading, and a one-call widget tier that adds the toolbar, drawing rail, dialogs and shortcuts.",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/AbhishekKansariwala/sauda/tree/main/frontend/vendor/sauda-charts",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AbhishekKansariwala/sauda.git",
+    "directory": "frontend/vendor/sauda-charts"
+  },
+  "bugs": {
+    "url": "https://github.com/AbhishekKansariwala/sauda/issues"
+  },
+  "keywords": [
+    "charts",
+    "charting",
+    "candlestick",
+    "trading",
+    "finance",
+    "canvas",
+    "sauda",
+    "technical-analysis",
+    "indicators",
+    "drawing-tools",
+    "footprint",
+    "renko",
+    "heikin-ashi",
+    "widget",
+    "trading-terminal"
+  ],
+  "type": "module",
+  "module": "dist/sauda-charts.mjs",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/sauda-charts.mjs",
+      "default": "./dist/sauda-charts.mjs"
+    },
+    "./trade": {
+      "types": "./dist/trade/index.d.ts",
+      "import": "./dist/sauda-charts.trade.mjs",
+      "default": "./dist/sauda-charts.trade.mjs"
+    },
+    "./transform": {
+      "types": "./dist/transform/index.d.ts",
+      "import": "./dist/sauda-charts.transform.mjs",
+      "default": "./dist/sauda-charts.transform.mjs"
+    },
+    "./profile": {
+      "types": "./dist/profile/index.d.ts",
+      "import": "./dist/sauda-charts.profile.mjs",
+      "default": "./dist/sauda-charts.profile.mjs"
+    },
+    "./indicators": {
+      "types": "./dist/indicators/index.d.ts",
+      "import": "./dist/sauda-charts.indicators.mjs",
+      "default": "./dist/sauda-charts.indicators.mjs"
+    },
+    "./draw": {
+      "types": "./dist/draw/index.d.ts",
+      "import": "./dist/sauda-charts.draw.mjs",
+      "default": "./dist/sauda-charts.draw.mjs"
+    },
+    "./webgl": {
+      "types": "./dist/webgl/index.d.ts",
+      "import": "./dist/sauda-charts.webgl.mjs",
+      "default": "./dist/sauda-charts.webgl.mjs"
+    },
+    "./workspace": {
+      "types": "./dist/workspace/index.d.ts",
+      "import": "./dist/sauda-charts.workspace.mjs",
+      "default": "./dist/sauda-charts.workspace.mjs"
+    },
+    "./widget": {
+      "types": "./dist/widget/index.d.ts",
+      "import": "./dist/sauda-charts.widget.mjs",
+      "default": "./dist/sauda-charts.widget.mjs"
+    }
+  },
+  "files": [
+    "dist/**",
+    "!dist/sauda-charts.all.mjs",
+    "NOTICE"
+  ],
+  "sideEffects": [
+    "**/transform/**",
+    "**/indicators/**",
+    "**/draw/**",
+    "**/webgl/**",
+    "**/widget/**",
+    "./dist/sauda-charts.transform.mjs",
+    "./dist/sauda-charts.indicators.mjs",
+    "./dist/sauda-charts.draw.mjs",
+    "./dist/sauda-charts.webgl.mjs",
+    "./dist/sauda-charts.widget.mjs"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "overrides": {
+    "@typescript-eslint/typescript-estree": {
+      "minimatch": "^11.0.6"
+    }
+  }
+}

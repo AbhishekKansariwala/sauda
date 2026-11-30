@@ -1,0 +1,10 @@
+sauda-charts (vendored in Sauda)
+
+This directory is a modified copy of a third-party package licensed under the
+Apache License, Version 2.0 (see LICENSE). It was modified in 2026 by Abhishek
+Kansariwala: identifiers, file names and strings were renamed, source maps and
+standalone bundles were removed.
+
+The original NOTICE file of the package, which must accompany any
+redistribution, is reproduced in third_party/sauda-charts/NOTICE at the root of the
+Sauda repository, and summarised in NOTICE.md.

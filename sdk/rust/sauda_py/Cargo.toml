@@ -1,0 +1,18 @@
+[package]
+name = "sauda_py"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+description = "PyO3 bindings exposing sauda_core indicator kernels as sauda_sdk._sauda_core"
+license = "MIT"
+publish = false
+
+[lib]
+name = "_sauda_core"
+crate-type = ["cdylib"]
+
+[dependencies]
+sauda_core = { path = "../sauda_core" }
+sauda_bt = { path = "../sauda_bt" }
+pyo3 = { version = "0.22", features = ["extension-module", "abi3-py39"] }
+numpy = "0.22"

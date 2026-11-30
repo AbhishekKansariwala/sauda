@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <title>Sauda architecture</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#E9A23B"/>
+    </marker>
+  </defs>
+  <rect width="960" height="520" fill="#0A0A0A"/>
+  <g fill="#111113" stroke="#30363d" stroke-width="1.5">
+    <rect x="30" y="40" width="220" height="200" rx="12"/>
+    <rect x="370" y="40" width="220" height="110" rx="12"/>
+    <rect x="370" y="200" width="220" height="110" rx="12"/>
+    <rect x="370" y="360" width="220" height="120" rx="12"/>
+    <rect x="710" y="40" width="220" height="440" rx="12"/>
+    <rect x="30" y="300" width="220" height="180" rx="12"/>
+  </g>
+  <g fill="#FFD98A" font-size="16" font-weight="600">
+    <text x="50" y="72">Clients</text>
+    <text x="390" y="72">REST API  /api/v1</text>
+    <text x="390" y="232">Order &amp; data services</text>
+    <text x="390" y="392">WebSocket proxy</text>
+    <text x="730" y="72">Broker plugins</text>
+    <text x="50" y="332">Sauda web app</text>
+  </g>
+  <g fill="#9198A1" font-size="13">
+    <text x="50" y="100">TradingView / ChartInk alerts</text>
+    <text x="50" y="122">Python SDK (sdk/)</text>
+    <text x="50" y="144">Excel, Amibroker, scripts</text>
+    <text x="50" y="166">MCP / AI agents</text>
+    <text x="50" y="188">Flow &amp; strategy engines</text>
+    <text x="390" y="100">One request shape for every</text>
+    <text x="390" y="120">broker; API-key auth</text>
+    <text x="390" y="260">Validation, order guard,</text>
+    <text x="390" y="280">sandbox (analyzer) routing</text>
+    <text x="390" y="420">Normalised LTP / quote / depth</text>
+    <text x="390" y="440">fan-out over ZeroMQ, ws :8765</text>
+    <text x="730" y="100">Zerodha, Dhan, Upstox,</text>
+    <text x="730" y="120">Angel One, Fyers, Kotak,</text>
+    <text x="730" y="140">Groww, Shoonya and ~30 more</text>
+    <text x="730" y="180">Each plugin maps symbols,</text>
+    <text x="730" y="200">orders and feeds to the</text>
+    <text x="730" y="220">common Sauda format</text>
+    <text x="50" y="360">React dashboard, charts,</text>
+    <text x="50" y="380">option tools, strategy</text>
+    <text x="50" y="400">builder, logs and settings</text>
+    <text x="50" y="440">Local SQLite databases</text>
+  </g>
+  <g stroke="#E9A23B" stroke-width="2" fill="none" marker-end="url(#a)">
+    <path d="M250 110H368"/>
+    <path d="M480 150V198"/>
+    <path d="M590 255H708"/>
+    <path d="M708 420H592"/>
+    <path d="M368 420H252"/>
+    <path d="M250 380C310 380 310 280 368 280"/>
+  </g>
+</svg>

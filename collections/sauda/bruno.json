@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "sauda",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

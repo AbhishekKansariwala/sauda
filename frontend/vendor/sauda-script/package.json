@@ -1,0 +1,80 @@
+{
+  "name": "sauda-script",
+  "version": "0.9.0",
+  "description": "An open trading language. Write a study or a strategy once, plot it, backtest it, trade it.",
+  "keywords": [
+    "trading",
+    "language",
+    "compiler",
+    "indicators",
+    "backtesting",
+    "technical-analysis"
+  ],
+  "homepage": "https://github.com/AbhishekKansariwala/sauda/tree/main/frontend/vendor/sauda-script",
+  "bugs": {
+    "url": "https://github.com/AbhishekKansariwala/sauda/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AbhishekKansariwala/sauda.git",
+    "directory": "frontend/vendor/sauda-script"
+  },
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/core/index.d.ts",
+      "import": "./dist/core/index.js"
+    },
+    "./editor": {
+      "types": "./dist/editor/index.d.ts",
+      "import": "./dist/editor/index.js"
+    },
+    "./adapters/charts": {
+      "types": "./dist/adapters/charts/index.d.ts",
+      "import": "./dist/adapters/charts/index.js"
+    },
+    "./adapters/codemirror": {
+      "types": "./dist/adapters/codemirror/index.d.ts",
+      "import": "./dist/adapters/codemirror/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "LICENSE",
+    "NOTICE",
+    "README.md",
+    "dist",
+    "spec/errors.json",
+    "src"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {},
+  "peerDependencies": {
+    "@codemirror/autocomplete": ">=6.0.0",
+    "@codemirror/language": ">=6.0.0",
+    "@codemirror/lint": ">=6.0.0",
+    "@codemirror/view": ">=6.0.0",
+    "sauda-charts": ">=2.4.0"
+  },
+  "peerDependenciesMeta": {
+    "@codemirror/autocomplete": {
+      "optional": true
+    },
+    "@codemirror/language": {
+      "optional": true
+    },
+    "@codemirror/lint": {
+      "optional": true
+    },
+    "@codemirror/view": {
+      "optional": true
+    },
+    "sauda-charts": {
+      "optional": true
+    }
+  }
+}

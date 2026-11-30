@@ -1,0 +1,91 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend lint and tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - run: uv sync --dev
+      - name: Ruff (new code must be clean; legacy broker modules still have warnings)
+        run: uv run ruff check services/order_guard.py restx_api/order_guard.py test/test_order_guard.py
+      - name: Tests that need no broker credentials
+        run: |
+          uv run pytest test/test_order_guard.py \
+            test/test_log_location.py \
+            test/test_navigation_update.py \
+            test/test_history_service_source_validation.py \
+            test/test_historify_custom_timeframes.py \
+            test/test_gthread_historify_writes.py \
+            test/test_gthread_hosts_historify_jobs.py \
+            test/test_python_editor.py \
+            test/test_rate_limits_simple.py \
+            test/test_logout_csrf.py \
+            test/test_auth_logout.py \
+            test/test_auth_resume.py \
+            test/test_auth_upsert_multisession.py \
+            test/sandbox/test_execution_backlog.py \
+            test/test_event_bus_bounded.py \
+            test/test_telegram_api_contract.py \
+            test/test_cors_config.py \
+            test/test_market_calendar_validation.py \
+            test/test_admin_client_error_url.py \
+            test/test_core_credential_logging.py \
+            test/test_multi_option_greeks_regression.py \
+            test/test_history_format.py \
+            test/test_precompress_assets.py \
+            test/test_broker_credential_logging.py \
+            test/test_option_symbol_service_validation.py \
+            test/test_fyers_hsm_price_precision.py \
+            test/test_graceful_shutdown.py \
+            test/test_flattrade_data_silence_watchdog.py \
+            test/test_requirements_parity.py \
+            test/test_fyers_index_hsm_mapping.py \
+            test/test_qty_freeze_unknown_default.py \
+            test/test_migrate_qty_freeze_nov_2026.py \
+            test/test_migrate_muhurat_2026.py \
+            test/test_migrate_market_holidays.py \
+            test/test_broker_keys.py \
+            test/test_broker_callback_logging.py \
+            test/test_flow_scheduler_resilience.py \
+            test/test_latency_groups.py \
+            test/sandbox/test_charges.py \
+            test/test_migrate_sandbox_charges.py \
+            test/test_sandbox_charges_api.py \
+            test/test_charges_api.py \
+            -q --timeout=120
+
+  frontend:
+    name: Frontend lint, types, tests and build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npx tsc -b
+      - run: npm run test:run
+      - run: npm run build
